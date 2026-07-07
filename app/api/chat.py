@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from app.schemas.chat import ChatRequest
 from app.service.chat_service import ChatService
 
 router = APIRouter(
@@ -10,6 +11,6 @@ router = APIRouter(
 service = ChatService()
 
 
-@router.get("/")
-async def chat():
-    return service.generate("Hello from ChatService")
+@router.post("/")
+async def chat(request: ChatRequest):
+    return service.generate(request)

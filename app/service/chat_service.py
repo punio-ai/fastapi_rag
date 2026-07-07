@@ -1,7 +1,10 @@
+from app.schemas.chat import ChatRequest
+
+
 class ChatService:
 
-    def generate(self, prompt: str):
+    def generate(self, request: ChatRequest):
 
         return {
-            "answer": f"{prompt}"
+            "answer": f"{request.prompt}"
         }
